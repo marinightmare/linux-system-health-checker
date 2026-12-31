@@ -1,0 +1,36 @@
+name: Publish verified portfolio source
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'marinightmare/linux-system-health-checker'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the reviewed project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '4375e9a01bd2c7248907f28bdbe26c78c4c5ab3e7e0c71974a6b54f943776070  portfolio-import.zip' | sha256sum -c -
+          python3 - <<'PYTHON'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          with ZipFile("portfolio-import.zip") as bundle:
+              for item in bundle.infolist():
+                  p = PurePosixPath(item.filename)
+                  if p.is_absolute() or ".." in p.parts or p.parts[0] in (".git", ".github"):
+                      raise ValueError("Unexpected archive path")
+                  path = Path(p)
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  path.write_bytes(bundle.read(item))
+          PYTHON
+          git rm portfolio-import.zip
+          git add -A
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated Python portfolio project'
+          git push origin HEAD:main
