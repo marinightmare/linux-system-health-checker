@@ -1,0 +1,23 @@
+metric,value,status,evidence
+cpu_cores,32,INFO,Inventory metric without a threshold
+cpu_model,Synthetic validation CPU,INFO,Inventory metric without a threshold
+cpu_percent,24.3,PASS,Warning >= 80; fail >= 95
+disk_gib,930.5,INFO,Inventory metric without a threshold
+disk_percent,82.1,WARNING,Warning >= 75; fail >= 90
+ecc_corrected,3,INFO,Inventory metric without a threshold
+ecc_uncorrected,2,FAIL,Warning >= 1; fail >= 2
+fan_rpm,,UNKNOWN,No evidence supplied
+kernel,synthetic 6.x,INFO,Inventory metric without a threshold
+kernel_errors,,UNKNOWN,No evidence supplied
+load_1m,2.7,INFO,Inventory metric without a threshold
+network_up_count,2,INFO,Inventory metric without a threshold
+os,Synthetic Linux,INFO,Inventory metric without a threshold
+pcie_count,12,INFO,Inventory metric without a threshold
+process_count,182,INFO,Inventory metric without a threshold
+ram_gib,128.0,INFO,Inventory metric without a threshold
+ram_percent,58.5,PASS,Warning >= 85; fail >= 95
+smart_status,,SKIP,No SMART device selected
+swap_gib,8.0,INFO,Inventory metric without a threshold
+swap_percent,0.2,INFO,Inventory metric without a threshold
+temperature_c,67.5,PASS,Warning >= 75; fail >= 90
+uptime_hours,27.3,INFO,Inventory metric without a threshold

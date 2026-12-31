@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Linux System Health Checker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#102d34;font:16px system-ui}
+main{max-width:1280px;margin:auto;padding:40px 24px}
+header{border-top:5px solid #007c72;padding:24px 0}h1{font-size:clamp(30px,5vw,48px);margin:0}
+p{line-height:1.55}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.metrics div,section{background:white;padding:16px;border:1px solid #cbdcdb;border-radius:8px}
+span,strong{display:block}strong{font-size:24px;overflow-wrap:anywhere}span{color:#466367}
+.layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px;margin:14px 0}
+pre{white-space:pre-wrap;font-size:14px}h2{margin:0 0 9px;font-size:19px}
+.scroll{overflow:auto;border:1px solid #cbdcdb;border-radius:6px}
+table{border-collapse:collapse;width:100%;background:white}td,th{text-align:left;vertical-align:top;
+padding:11px;border-bottom:1px solid #dbe8e7;min-width:75px}th{background:#e1efed}
+input{padding:9px;font:inherit;margin:8px 0 12px;max-width:100%}label{font-weight:600}
+</style>
+<main>
+<header><h1>Linux System Health Checker</h1><p>Evidence mode: offline-demo. Live readings are limited to the current Linux environment. UNKNOWN means evidence unavailable. A PASS applies to its configured threshold.</p></header>
+<div class="metrics"><div><span>PASS</span><strong>3</strong></div><div><span>WARNING</span><strong>1</strong></div><div><span>FAIL</span><strong>1</strong></div><div><span>UNKNOWN</span><strong>2</strong></div><div><span>SKIP</span><strong>1</strong></div><div><span>INFO</span><strong>14</strong></div></div><div class="layout"></div>
+<label for="filter">Filter evidence</label><br><input id="filter" type="search">
+<div class="scroll"><table><thead><tr><th scope="col">metric</th><th scope="col">value</th><th scope="col">status</th><th scope="col">evidence</th></tr></thead><tbody><tr><td>cpu_cores</td><td>32</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>cpu_model</td><td>Synthetic validation CPU</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>cpu_percent</td><td>24.3</td><td>PASS</td><td>Warning &gt;= 80; fail &gt;= 95</td></tr><tr><td>disk_gib</td><td>930.5</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>disk_percent</td><td>82.1</td><td>WARNING</td><td>Warning &gt;= 75; fail &gt;= 90</td></tr><tr><td>ecc_corrected</td><td>3</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>ecc_uncorrected</td><td>2</td><td>FAIL</td><td>Warning &gt;= 1; fail &gt;= 2</td></tr><tr><td>fan_rpm</td><td></td><td>UNKNOWN</td><td>No evidence supplied</td></tr><tr><td>kernel</td><td>synthetic 6.x</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>kernel_errors</td><td></td><td>UNKNOWN</td><td>No evidence supplied</td></tr><tr><td>load_1m</td><td>2.7</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>network_up_count</td><td>2</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>os</td><td>Synthetic Linux</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>pcie_count</td><td>12</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>process_count</td><td>182</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>ram_gib</td><td>128.0</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>ram_percent</td><td>58.5</td><td>PASS</td><td>Warning &gt;= 85; fail &gt;= 95</td></tr><tr><td>smart_status</td><td></td><td>SKIP</td><td>No SMART device selected</td></tr><tr><td>swap_gib</td><td>8.0</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>swap_percent</td><td>0.2</td><td>INFO</td><td>Inventory metric without a threshold</td></tr><tr><td>temperature_c</td><td>67.5</td><td>PASS</td><td>Warning &gt;= 75; fail &gt;= 90</td></tr><tr><td>uptime_hours</td><td>27.3</td><td>INFO</td><td>Inventory metric without a threshold</td></tr></tbody></table></div>
+<p id="count" aria-live="polite"></p>
+</main>
+<script>
+const input = document.querySelector('#filter');
+const rows = [...document.querySelectorAll('tbody tr')];
+function update() {
+  const query = input.value.trim().toLowerCase();
+  let shown = 0;
+  for (const row of rows) {
+    row.hidden = !row.textContent.toLowerCase().includes(query);
+    if (!row.hidden) shown++;
+  }
+  document.querySelector('#count').textContent = shown + ' of ' + rows.length + ' evidence rows';
+}
+input.addEventListener('input', update);
+update();
+</script></html>

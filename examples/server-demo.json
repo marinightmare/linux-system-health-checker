@@ -1,0 +1,21 @@
+{
+  "cpu_model": "Synthetic validation CPU",
+  "cpu_cores": 32,
+  "cpu_percent": 24.3,
+  "load_1m": 2.7,
+  "ram_gib": 128.0,
+  "ram_percent": 58.5,
+  "swap_gib": 8.0,
+  "swap_percent": 0.2,
+  "disk_percent": 82.1,
+  "disk_gib": 930.5,
+  "temperature_c": 67.5,
+  "pcie_count": 12,
+  "network_up_count": 2,
+  "kernel": "synthetic 6.x",
+  "os": "Synthetic Linux",
+  "uptime_hours": 27.3,
+  "ecc_corrected": 3,
+  "ecc_uncorrected": 2,
+  "process_count": 182
+}

@@ -1,0 +1,146 @@
+{
+  "mode": "offline-demo",
+  "note": "Evidence mode: offline-demo. Live readings are limited to the current Linux environment. UNKNOWN means evidence unavailable. A PASS applies to its configured threshold.",
+  "summary": {
+    "PASS": 3,
+    "WARNING": 1,
+    "FAIL": 1,
+    "UNKNOWN": 2,
+    "SKIP": 1,
+    "INFO": 14
+  },
+  "rows": [
+    {
+      "metric": "cpu_cores",
+      "value": 32,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "cpu_model",
+      "value": "Synthetic validation CPU",
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "cpu_percent",
+      "value": 24.3,
+      "status": "PASS",
+      "evidence": "Warning >= 80; fail >= 95"
+    },
+    {
+      "metric": "disk_gib",
+      "value": 930.5,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "disk_percent",
+      "value": 82.1,
+      "status": "WARNING",
+      "evidence": "Warning >= 75; fail >= 90"
+    },
+    {
+      "metric": "ecc_corrected",
+      "value": 3,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "ecc_uncorrected",
+      "value": 2,
+      "status": "FAIL",
+      "evidence": "Warning >= 1; fail >= 2"
+    },
+    {
+      "metric": "fan_rpm",
+      "value": null,
+      "status": "UNKNOWN",
+      "evidence": "No evidence supplied"
+    },
+    {
+      "metric": "kernel",
+      "value": "synthetic 6.x",
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "kernel_errors",
+      "value": null,
+      "status": "UNKNOWN",
+      "evidence": "No evidence supplied"
+    },
+    {
+      "metric": "load_1m",
+      "value": 2.7,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "network_up_count",
+      "value": 2,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "os",
+      "value": "Synthetic Linux",
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "pcie_count",
+      "value": 12,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "process_count",
+      "value": 182,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "ram_gib",
+      "value": 128.0,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "ram_percent",
+      "value": 58.5,
+      "status": "PASS",
+      "evidence": "Warning >= 85; fail >= 95"
+    },
+    {
+      "metric": "smart_status",
+      "value": null,
+      "status": "SKIP",
+      "evidence": "No SMART device selected"
+    },
+    {
+      "metric": "swap_gib",
+      "value": 8.0,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "swap_percent",
+      "value": 0.2,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    },
+    {
+      "metric": "temperature_c",
+      "value": 67.5,
+      "status": "PASS",
+      "evidence": "Warning >= 75; fail >= 90"
+    },
+    {
+      "metric": "uptime_hours",
+      "value": 27.3,
+      "status": "INFO",
+      "evidence": "Inventory metric without a threshold"
+    }
+  ]
+}
