@@ -1,6 +1,6 @@
 # Linux System Health Checker
 
-A read-only Python snapshot utility for Linux bring-up and validation. It produces a browser dashboard plus CSV and JSON evidence. Part of David Chu's hardware validation portfolio. AI-assisted development.
+A read-only Python snapshot utility for Linux bring-up and validation. It produces a browser dashboard plus CSV and JSON evidence.
 
 - [English hiring brief](docs/Linux_System_Health_Checker_Portfolio.pdf)
 - [Engineering guide](docs/engineering.md) · [Test evidence](docs/test-results.md)
